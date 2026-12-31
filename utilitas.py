@@ -22,16 +22,20 @@ KOLOM_WAKTU = {"week", "day", "month", "time", "date",
 
 
 def cari_baris_header(baris_baris):
-    """Mencari nomor baris yang berisi judul kolom (misalnya 'Week,Shopee: (Indonesia)')."""
-    for i, baris in enumerate(baris_baris):
-        bagian = baris.split(",")
-        if len(bagian) >= 2 and bagian[0].strip().lower() in KOLOM_WAKTU:
-            return i
-    # Cadangan: baris pertama yang berisi koma dan baris sesudahnya diawali tanggal
-    for i, baris in enumerate(baris_baris[:-1]):
-        if "," in baris and re.match(r"^\d{4}-\d{2}", baris_baris[i + 1]):
-            return i
-    return None
+  """Mencari nomor baris yang berisi judul kolom (misalnya 'Week,...' atau '"Time",...')."""
+  for i, baris in enumerate(baris_baris):
+    bagian = baris.split(",")
+    if len(bagian) >= 2:
+      kol_awal = bagian[0].strip().strip('"').strip("'").lower()
+      if kol_awal in KOLOM_WAKTU:
+        return i
+
+  # Cadangan: baris pertama yang berisi koma dan baris sesudahnya diawali tanggal (dengan/tanpa kutip)
+  for i, baris in enumerate(baris_baris[:-1]):
+    baris_next = baris_baris[i + 1].strip().strip('"').strip("'")
+    if "," in baris and re.match(r"^\d{4}-\d{2}", baris_next):
+      return i
+  return None
 
 
 def rapikan_nama_kolom(nama):
