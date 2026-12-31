@@ -124,11 +124,12 @@ def figure_bulanan(df):
 
 
 def figure_dashboard(df, judul="Dashboard Tren Kopi Kekinian Indonesia"):
-    """Dashboard 2 x 2 untuk disimpan sebagai PNG."""
-    fig = Figure(figsize=(14, 9), dpi=100)
-    fig.suptitle(judul, fontsize=16, fontweight="bold")
-    gambar_tren(fig.add_subplot(2, 2, (1, 2)), df, halus=False)
-    gambar_rata_rata(fig.add_subplot(2, 2, 3), df)
-    gambar_bulanan(fig.add_subplot(2, 2, 4), df, fig)
-    fig.tight_layout()
-    return fig
+  """Dashboard 2 x 2 untuk disimpan sebagai PNG."""
+  fig = Figure(figsize=(15, 9.5), dpi=100)
+  fig.suptitle(judul, fontsize=16, fontweight="bold")
+  gambar_tren(fig.add_subplot(2, 2, 1), df, halus=False)
+  gambar_rata_rata(fig.add_subplot(2, 2, 2), df)
+  gambar_porsi(fig.add_subplot(2, 2, 3), df)
+  gambar_bulanan(fig.add_subplot(2, 2, 4), df, fig)
+  fig.tight_layout(rect=[0, 0, 1, 0.96])
+  return fig
