@@ -12,11 +12,22 @@ from utilitas import daftar_kata_kunci
 from analisis import ringkasan, porsi_minat, rata_bergerak, rata_per_bulan
 
 # Satu warna tetap untuk setiap kata kunci (urutan sama di semua grafik)
-WARNA = ["#2F5E93", "#E07B39", "#3A9E6F", "#B5487E", "#8C6D1F"]
+PETA_WARNA = {
+    "kopi kenangan": "#5D2510",  # Palm Oil
+    "janji jiwa": "#806044",  # Natural
+    "fore coffee": "#EDE1D2",  # Coconut
+    "point coffee": "#6A6F4C",  # Organic
+    "tomoro coffee": "#CBB89D",  # Butter
+}
+WARNA_CADANGAN = ["#5D2510", "#806044", "#EDE1D2", "#6A6F4C", "#CBB89D"]
 
 
 def warna_kata_kunci(df):
-    return {k: WARNA[i % len(WARNA)] for i, k in enumerate(daftar_kata_kunci(df))}
+  hasil = {}
+  for i, k in enumerate(daftar_kata_kunci(df)):
+    kunci = str(k).strip().lower()
+    hasil[k] = PETA_WARNA.get(kunci, WARNA_CADANGAN[i % len(WARNA_CADANGAN)])
+  return hasil
 
 
 BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
@@ -74,7 +85,7 @@ def gambar_porsi(ax, df):
 
 def gambar_bulanan(ax, df, fig):
     tabel = rata_per_bulan(df)
-    gambar = ax.imshow(tabel.values, cmap="Blues", aspect="auto", vmin=0, vmax=100)
+    gambar = ax.imshow(tabel.values, cmap="YlOrBr", aspect="auto", vmin=0, vmax=100)
     ax.set_xticks(range(tabel.shape[1]))
     ax.set_xticklabels([k.split()[0] for k in tabel.columns], rotation=0)
     ax.set_yticks(range(tabel.shape[0]))
