@@ -30,13 +30,13 @@ from laporan import teks_laporan, simpan_semua
 # =============================================================================
 # BAGIAN 1. PENGATURAN (boleh diubah)
 # =============================================================================
-NAMA_APLIKASI = "Analisis Google Trends"
-SUBJUDUL = "Membandingkan minat pencarian beberapa kata kunci dari data Google Trends."
+NAMA_APLIKASI = "Radar Kopi Kekinian Indonesia"
+SUBJUDUL = "Membandingkan minat pencarian Kopi Kenangan, Janji Jiwa, Fore Coffee, Point Coffee, dan Tomoro Coffee di Google Trends."
 NAMA_TAB = ["Ringkasan", "Grafik Tren", "Perbandingan", "Per Bulan", "Data", "Unduh Laporan"]
 
 FOLDER_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
-st.set_page_config(page_title=NAMA_APLIKASI, layout="wide")
+st.set_page_config(page_title=f"{NAMA_APLIKASI} | 25001050005", layout="wide")
 
 
 # =============================================================================
