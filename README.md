@@ -42,6 +42,9 @@ Data Google Trends asli sesuai Topik 5 (disimpan di folder data/).
 | 7 | Gaya garis dan letak legenda | `grafik.py` | Penyesuaian gaya garis dan posisi legenda tren |
 | 8 | Identitas pembuat di halaman & laporan | `streamlit_app.py`, `laporan.py` | Menampilkan nama, NIM, dan topik pada halaman & TXT |
 | 9 | Kalimat temuan baru | `analisis.py` | Penambahan kalimat temuan di `temuan(df)` & perbaikan indentasi |[cite: 7, 8, 9, 10]
+| 10 | Animasi judul | `streamlit_app.py` | Penggantian animasi uap menjadi animasi cangkir kopi (`.kopi-cup-anim`) di sebelah judul |
+| 11 | Kartu & sidebar UI | `streamlit_app.py` | Styling kartu metrik coklat kopi dan penempatan blok *Fun Fact Kopi* interaktif di sidebar |
+| 12 | Navigasi & dokumentasi | `streamlit_app.py`, `README.md` | Penambahan tab **Tentang** serta perapian indentasi blok sidebar |
 
 ---
 
@@ -72,6 +75,9 @@ Data Google Trends asli sesuai Topik 5 (disimpan di folder data/).
 | Tab **Per Bulan** | Peta warna (heatmap) rata-rata minat per bulan |
 | Tab **Data** | Tabel data yang sudah dirapikan |
 | Tab **Unduh Laporan** | Unduh TXT, Excel (4 sheet), dan dashboard PNG |
+| Tab **Tentang** | Informasi konteks proyek, metodologi, dan identitas pengembang |
+| Fun Fact Kopi (Sidebar) | Kartu fakta singkat bertema kopi dengan tombol **Acak fun fact** (`st.session_state`) |
+| Animasi Cangkir Kopi | Efek gerak halus (`.kopi-cup-anim`) di samping judul aplikasi |
 
 ---
 
