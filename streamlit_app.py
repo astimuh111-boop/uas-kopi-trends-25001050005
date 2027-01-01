@@ -227,6 +227,7 @@ with tabs[6]:   # Tentang
         "Nilai pada Google Trends bersifat relatif (skala 0–100), bukan jumlah pencarian absolut. "
         "Gunakan filter kata kunci di panel kiri untuk membandingkan merek tertentu secara dinamis."
     )
+    jumlah_kata_kunci = len([c for c in df.columns if c != "Tanggal"])
     st.caption(
-        f"Data aktif saat ini: {len(df)} periode × {len(pilihan)} kata kunci terpilih."
+        f"Data aktif saat ini: {len(df)} periode × {jumlah_kata_kunci} kata kunci terpilih."
     )
