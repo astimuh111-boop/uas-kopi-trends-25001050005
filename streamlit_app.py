@@ -49,20 +49,29 @@ st.markdown(
     [data-testid="stMetric"] {
         background: linear-gradient(135deg, #FBF6F0 0%, #F3E5D8 100%);
         border: 1px solid #D7B899;
-        border-left: 5px solid #6F4E37;
-        border-radius: 14px;
-        padding: 12px 16px;
-        box-shadow: 0 3px 10px rgba(62, 39, 35, 0.06);
+        border-left: 4px solid #6F4E37;
+        border-radius: 12px;
+        padding: 10px 12px;
+        box-shadow: 0 2px 6px rgba(62, 39, 35, 0.05);
     }
     [data-testid="stMetricLabel"] {
         color: #5D4037 !important;
+        font-size: 0.85rem !important;
         font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
     [data-testid="stMetricValue"] {
         color: #3E2723 !important;
+        font-size: clamp(1.15rem, 1.8vw, 1.55rem) !important;
+        line-height: 1.2 !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
     }
     [data-testid="stMetricDelta"] {
         color: #6F4E37 !important;
+        font-size: 0.78rem !important;
     }
     </style>
     """,
