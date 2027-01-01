@@ -23,9 +23,15 @@ import streamlit as st
 
 from utilitas import baca_trends_teks, daftar_kata_kunci, format_tanggal
 from analisis import ringkasan, temuan
-from grafik import figure_tren, figure_perbandingan, figure_bulanan, figure_dashboard
+from grafik import (
+    figure_tren,
+    figure_perbandingan,
+    figure_bulanan,
+    figure_dashboard,
+    gambar_pie,
+)
 from laporan import teks_laporan, simpan_semua
-
+from matplotlib.figure import Figure
 
 # =============================================================================
 # BAGIAN 1. PENGATURAN (boleh diubah)
