@@ -16,15 +16,15 @@ def teks_laporan(df, nama_sumber=""):
     """Laporan dalam bentuk teks biasa."""
     ring = ringkasan(df)
     baris = [
-        "LAPORAN ANALISIS GOOGLE TRENDS",
+"LAPORAN ANALISIS GOOGLE TRENDS",
         "=" * 60,
-        f"Sumber data : {nama_sumber}",
-        f"Periode     : {format_tanggal(df['Tanggal'].min())} - {format_tanggal(df['Tanggal'].max())}",
-        f"Dibuat      : {datetime.now().strftime('%d-%m-%Y %H:%M')}",
-        "",
-        "RINGKASAN PER KATA KUNCI",
-        "-" * 60,
-        f"{'Kata Kunci':<16}{'Rata2':>7}{'Puncak':>8}  {'Tgl Puncak':<13}{'Tren':<7}",
+        f"Sumber data  : {nama_sumber}",
+        f"Periode      : {format_tanggal(df['Tanggal'].min())} - {format_tanggal(df['Tanggal'].max())}",
+        f"Dibuat       : {datetime.now().strftime('%d-%m-%Y %H:%M')}",
+        "Nama         : Asti Muharani",
+        "NIM          : 25001050005",
+        "Program Studi: Bisnis Digital",
+        "Topik        : Tren Kopi Kekinian Indonesia",
     ]
     for _, r in ring.iterrows():
         baris.append(f"{r['Kata Kunci'][:15]:<16}{r['Rata-rata']:>7.1f}{r['Tertinggi']:>8.0f}  "
