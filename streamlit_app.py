@@ -113,7 +113,6 @@ with st.sidebar:
 st.title(NAMA_APLIKASI)
 st.write(SUBJUDUL)
 st.caption("Nama: Asti Muharani | NIM: 25001050005 | Bisnis Digital | Topik: Tren Kopi Kekinian Indonesia")
-```[cite: 11]
 
 if teks is None:
     st.info("Pilih file di panel kiri, atau unggah file CSV dari Google Trends.")
