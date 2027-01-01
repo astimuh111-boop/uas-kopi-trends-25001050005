@@ -158,7 +158,7 @@ with tabs[1]:   # Grafik Tren
 
 with tabs[2]:  # Perbandingan
     st.pyplot(figure_perbandingan(df))
-    st.subheader("Diagram Lingkaran Proporsi Minat")
+    st.markdown("#### Diagram Lingkaran Proporsi Minat")
     kol_kiri, _ = st.columns([1.2, 1])
     with kol_kiri:
         fig_pie = Figure(figsize=(4.8, 3.6), dpi=100)
