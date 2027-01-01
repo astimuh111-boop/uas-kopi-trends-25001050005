@@ -9,26 +9,24 @@ Proyek ini adalah bahan UAS mata kuliah **Pemrograman Python (Basic Programming)
 ---
 
 ## Identitas Pembuat
-*(Isi bagian ini dan hapus contoh di dalam kurung.)*
 
-| | |
-|---|---|
-| Nama | (Asti Muharani) |
-| NIM | (25001050005) |
-| Nomor dan nama topik | (Topik 5 – kopi) |
-| Link aplikasi online | (https://trends-ayulestari.streamlit.app) |
-| Link repositori GitHub | (https://github.com/ayulestari-bisdig/analisis-trends) |
+| Bagian | Isian |
+| --- | --- |
+| Nama | Asti Muharani |
+| NIM | 25001050005 |
+| Nomor dan nama topik | Topik 5 - Kopi kekinian |
+| Link aplikasi online | https://uas-kopi-trends-25001050005-q5jgrrr3zk4rcbj8dhd3mp.streamlit.app |
+| Link repositori GitHub | https://github.com/astimuh111-boop/uas-kopi-trends-25001050005 |
 
 ## Sumber Data
-*(Isi sesuai data Google Trends yang Anda unduh.)*
+Data Google Trends asli sesuai Topik 5 (disimpan di folder data/).
 
-| | |
-|---|---|
-| Kata kunci | (Shopee, TikTok Shop, Tokopedia, Lazada, Blibli) |
-| Wilayah | (Indonesia) |
-| Periode | (12 bulan terakhir) |
-| Tanggal unduh | (5 Januari 2027) |
-| Nama file | (data/marketplace_2026.csv) |
+| Bagian | Isian |
+| --- | --- |
+| Kata kunci | Kopi Kenangan, Janji Jiwa, Fore Coffee, Point Coffee, Tomoro Coffee |
+| Wilayah | Indonesia |
+| Periode | 28 Des 2025 – 27 Des 2026 (53 periode) |
+| Tanggal unduh | 31 Desember 2026 |
 
 ## Daftar Perubahan
 *(Tulis setiap latihan yang Anda kerjakan dari `PANDUAN_MODIFIKASI.md`.)*
