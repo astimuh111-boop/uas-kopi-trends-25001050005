@@ -38,7 +38,7 @@ from matplotlib.figure import Figure
 # =============================================================================
 NAMA_APLIKASI = "Radar Kopi Kekinian Indonesia"
 SUBJUDUL = "Membandingkan minat pencarian Kopi Kenangan, Janji Jiwa, Fore Coffee, Point Coffee, dan Tomoro Coffee di Google Trends."
-NAMA_TAB = ["Ringkasan", "Grafik Tren", "Perbandingan", "Per Bulan", "Data", "Unduh Laporan"]
+NAMA_TAB = ["Ringkasan", "Grafik Tren", "Perbandingan", "Per Bulan", "Data", "Unduh Laporan", "Tentang"]
 
 FOLDER_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
@@ -199,3 +199,12 @@ with tabs[5]:   # Unduh Laporan
         gambar_pie(fig_pie.add_subplot(111), df)
         fig_pie.tight_layout()
         st.pyplot(fig_pie)
+
+  with tabs[6]:   # Tentang
+    st.subheader("Tentang Aplikasi")
+    st.markdown(
+        "**Dibuat oleh:** Asti Muharani (25001050005) — Bisnis Digital  \n"
+        "**Topik:** Topik 5 — Kopi Kekinian di Indonesia  \n"
+        "**Sumber data:** Google Trends (CSV di folder `data/`)  \n"
+        "**Kata kunci:** Kopi Kenangan, Janji Jiwa, Fore Coffee, Point Coffee, Tomoro Coffee"
+    )
