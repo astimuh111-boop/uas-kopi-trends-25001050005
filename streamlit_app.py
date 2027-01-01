@@ -231,3 +231,94 @@ with tabs[6]:   # Tentang
     st.caption(
         f"Data aktif saat ini: {len(df)} periode × {jumlah_kata_kunci} kata kunci terpilih."
     )
+  st.divider()
+    st.markdown("### ☕ Pojok Voting: Brand Kopi Favoritmu")
+    st.caption("Pilih satu dari 5 brand kopi kekinian dan lihat rekap suaranya secara langsung.")
+
+    st.markdown(
+        """
+        <style>
+        .kopi-card {
+            background: linear-gradient(135deg, #FBF6F0 0%, #F2E5D5 100%);
+            border: 1px solid #D7B899;
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin: 8px 0 14px 0;
+            box-shadow: 0 4px 14px rgba(74, 44, 24, 0.08);
+        }
+        .kopi-title {
+            color: #3E2723;
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+        .kopi-sub {
+            color: #6D4C41;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+        </style>
+        <div class="kopi-card">
+            <div class="kopi-title">🤎 Tim Espresso atau Tim Susu Gula Aren?</div>
+            <p class="kopi-sub">Isi nama panggilan (opsional), pilih brand favoritmu, lalu klik Kirim Pilihan.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    daftar_kopi = [
+        "Kopi Kenangan",
+        "Janji Jiwa",
+        "Fore Coffee",
+        "Point Coffee",
+        "Tomoro Coffee",
+    ]
+
+    if "votes_kopi" not in st.session_state:
+        st.session_state.votes_kopi = {brand: 0 for brand in daftar_kopi}
+    if "riwayat_vote_kopi" not in st.session_state:
+        st.session_state.riwayat_vote_kopi = []
+
+    with st.form("form_voting_kopi", clear_on_submit=True):
+        col_nama, col_brand = st.columns([1, 1.4])
+        with col_nama:
+            nama_pemilih = st.text_input("Nama / Inisial (opsional)", placeholder="mis. Asti / Rina")
+        with col_brand:
+            brand_pilihan = st.radio(
+                "Brand kopi favorit",
+                daftar_kopi,
+                horizontal=False,
+            )
+        catatan_kopi = st.text_input("Menu andalan / alasan singkat (opsional)", placeholder="mis. Aren Latte, dingin")
+        kirim_vote = st.form_submit_button("☕ Kirim Pilihan")
+
+    if kirim_vote:
+        st.session_state.votes_kopi[brand_pilihan] += 1
+        st.session_state.riwayat_vote_kopi.append({
+            "Nama": nama_pemilih.strip() if nama_pemilih.strip() else "Anonim",
+            "Brand": brand_pilihan,
+            "Catatan": catatan_kopi.strip() if catatan_kopi.strip() else "-",
+        })
+        st.success(f"Makasih! Suara kamu untuk **{brand_pilihan}** sudah tercatat.")
+
+    total_suara = sum(st.session_state.votes_kopi.values())
+    st.markdown("#### Rekap Suara Sementara")
+    if total_suara == 0:
+        st.info("Belum ada suara masuk di sesi ini. Jadilah yang pertama memilih!")
+    else:
+        for brand in daftar_kopi:
+            jumlah = st.session_state.votes_kopi[brand]
+            persen = (jumlah / total_suara) * 100
+            st.write(f"**{brand}** — {jumlah} suara ({persen:.1f}%)")
+            st.progress(min(jumlah / total_suara, 1.0))
+
+        df_votes = pd.DataFrame(st.session_state.riwayat_vote_kopi)
+        with st.expander("Lihat log suara sesi ini"):
+            st.dataframe(df_votes, use_container_width=True, hide_index=True)
+
+        st.download_button(
+            label="Unduh Rekap Voting (CSV)",
+            data=df_votes.to_csv(index=False).encode("utf-8"),
+            file_name="voting_kopi_kekinian.csv",
+            mime="text/csv",
+        )
