@@ -77,22 +77,22 @@ Data Google Trends asli sesuai Topik 5 (disimpan di folder data/).
 
 ## 2. Struktur Folder
 
-```
-trends_online/
-├── streamlit_app.py         # program utama: tampilan halaman web (Streamlit)
-├── utilitas.py              # membaca dan merapikan file CSV Google Trends
-├── analisis.py              # menghitung ringkasan, tren, porsi, rata-rata bulanan, temuan
-├── grafik.py                # membuat grafik dengan Matplotlib
-├── laporan.py               # menyusun laporan TXT, Excel, PNG
-├── requirements.txt         # daftar library (dibaca otomatis oleh Streamlit saat online)
-├── .gitignore               # daftar file yang tidak diunggah ke GitHub
-├── README.md                # dokumen ini (diisi identitas dan daftar perubahan)
-├── PANDUAN_INSTALASI.md     # menginstal Python, VS Code, dan library (Windows dan Mac)
-├── PANDUAN_ONLINE.md        # membuat akun GitHub, mengunggah proyek, dan deploy online
-├── PANDUAN_MODIFIKASI.md    # 12 latihan mengubah aplikasi (Level 1-3)
-└── data/
-    ├── contoh_ecommerce_2026.csv   # contoh data (hapus setelah memasang data sendiri)
-    └── contoh_kuliner_2026.csv     # contoh data (hapus setelah memasang data sendiri)
+```text
+uas-kopi-trends-25001050005/
+├── .streamlit/
+│   └── config.toml                                             # konfigurasi tema Streamlit
+├── data/
+│   └── time_series_ID_20251230-1600_20261230-1917.csv          # data CSV Google Trends Topik 5 (Kopi kekinian)
+├── analisis.py                                                 # perhitungan metrik, tren, dan kalimat temuan
+├── grafik.py                                                   # visualisasi grafik & dashboard Matplotlib
+├── laporan.py                                                  # penyusunan laporan TXT, Excel, dan PNG
+├── streamlit_app.py                                            # aplikasi utama Streamlit
+├── requirements.txt                                            # daftar dependensi Python
+├── .gitignore                                                  # daftar file yang diabaikan Git
+├── README.md                                                   # identitas, sumber data, struktur, dan daftar perubahan
+├── PANDUAN_INSTALASI.md                                        # panduan instalasi lokal
+├── PANDUAN_ONLINE.md                                           # panduan deploy GitHub & Streamlit Cloud
+└── PANDUAN_MODIFIKASI.md                                       # daftar latihan modifikasi (Level 1–3)
 ```
 
 ---
