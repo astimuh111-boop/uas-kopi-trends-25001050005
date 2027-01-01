@@ -150,7 +150,7 @@ with st.sidebar:
         if unggahan is not None:
             teks = unggahan.getvalue().decode("utf-8-sig", errors="replace")
             nama_file = unggahan.name
-st.divider()
+    st.divider()
     st.caption("☕ Fun fact kopi")
     if "fun_fact_idx" not in st.session_state:
         st.session_state.fun_fact_idx = 0
