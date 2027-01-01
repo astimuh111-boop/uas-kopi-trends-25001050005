@@ -115,4 +115,21 @@ def temuan(df):
                    f"{format_tanggal(periode_teramai(df))}.")
     kalimat.append(f"Data mencakup {len(df)} periode, dari {format_tanggal(df['Tanggal'].min())} "
                    f"sampai {format_tanggal(df['Tanggal'].max())}.")
-    return kalimat
+    rata_lain = ring.iloc[1:]["Rata-rata"].mean() if len(ring) > 1 else 0
+        kalimat.append(
+            f"Secara keseluruhan, {juara['Kata Kunci']} mendominasi perhatian publik dengan porsi "
+            f"{porsi[juara['Kata Kunci']]}% dari total pencarian, sehingga belum tampak merek "
+            f"lain maupun pendatang baru yang mampu menyamai posisinya."
+        )
+        if len(ring) > 1:
+            kalimat.append(
+                f"Perbandingan antar-merek memperlihatkan kesenjangan yang cukup lebar: rata-rata "
+                f"minat merek di luar peringkat pertama hanya berada di kisaran {rata_lain:.1f} poin."
+            )
+        kalimat.append(
+            f"Temuan ini mengindikasikan bahwa kekuatan merek dan konsistensi visibilitas digital "
+            f"masih menjadi faktor penentu utama dalam persaingan kopi kekinian sepanjang "
+            f"periode {len(df)} minggu yang dianalisis."
+        )
+        return kalimat
+    
