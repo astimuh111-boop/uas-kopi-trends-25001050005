@@ -1,10 +1,10 @@
-# Aplikasi Web Analisis Google Trends
+# Radar Kopi Kekinian Indonesia ☕
 
-Aplikasi web untuk menganalisis data **Google Trends**. Aplikasi ini membandingkan minat pencarian beberapa kata kunci, misalnya Shopee, TikTok Shop, dan Tokopedia, atau beberapa kuliner yang sedang viral. Hasilnya ditampilkan dalam bentuk angka utama, tabel ringkasan, temuan otomatis, dan grafik. Laporannya bisa diunduh sebagai TXT, Excel, dan PNG.
+Aplikasi web interaktif untuk menganalisis data **Google Trends** pada topik **Kopi Kekinian di Indonesia**, seperti membandingkan minat pencarian *Kopi Kenangan*, *Janji Jiwa*, *Fore Coffee*, *Point Coffee*, dan *Tomoro Coffee* dari waktu ke waktu. Hasil analisisnya dirangkum menjadi angka utama, tabel ringkasan per kata kunci, kalimat temuan otomatis, grafik tren (dengan opsi penghalusan), perbandingan porsi minat, peta panas (*heatmap*) bulanan, kotak *fun fact* interaktif di sidebar, serta paket laporan yang bisa diunduh dalam format TXT, Excel, dan PNG.
 
-Aplikasi dibuat dengan **Python** dan **Streamlit**, lalu dibuat online gratis melalui **GitHub** dan **Streamlit Community Cloud**, sehingga bisa dibuka siapa saja lewat link.
+Aplikasi ini dibangun menggunakan **Python** dan **Streamlit**, lalu di-*deploy* secara daring melalui **GitHub** dan **Streamlit Community Cloud**, sehingga dapat diakses siapa saja lewat tautan tanpa perlu instalasi rumit di perangkat pengguna.
 
-Proyek ini adalah bahan UAS mata kuliah **Pemrograman Python (Basic Programming)**, Program Studi Bisnis Digital.
+Proyek ini disusun sebagai bahan UAS mata kuliah **Pemrograman Python (Basic Programming)**, Program Studi Bisnis Digital — BIM University.
 
 ---
 
