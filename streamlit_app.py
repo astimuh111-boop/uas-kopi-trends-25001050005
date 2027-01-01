@@ -190,3 +190,10 @@ with tabs[5]:   # Unduh Laporan
     st.code(teks_laporan(df, nama_file), language=None)
     st.subheader("Dashboard")
     st.pyplot(figure_dashboard(df))
+    st.markdown("**Diagram Lingkaran Proporsi Minat**")
+    kol_kiri, _ = st.columns([1.2, 1])
+    with kol_kiri:
+        fig_pie = Figure(figsize=(4.8, 3.6), dpi=100)
+        gambar_pie(fig_pie.add_subplot(111), df)
+        fig_pie.tight_layout()
+        st.pyplot(fig_pie)
