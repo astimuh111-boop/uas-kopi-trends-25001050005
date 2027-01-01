@@ -164,7 +164,7 @@ with st.expander("Diagram Lingkaran Proporsi Minat", expanded=True):
              fig_pie = Figure(figsize=(4.8, 3.6), dpi=100)
              gambar_pie(fig_pie.add_subplot(111), df)
              fig_pie.tight_layout()
-             st.pyplot(fig_pie, width="content", key="pie_perbandingan"))
+             st.pyplot(fig_pie, width="content", key="pie_perbandingan")
            
 with tabs[3]:   # Per Bulan
     st.pyplot(figure_bulanan(df))
