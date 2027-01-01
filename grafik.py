@@ -49,13 +49,29 @@ def gambar_tren(ax, df, halus=False):
     data = rata_bergerak(df) if halus else df
     warna = warna_kata_kunci(df)
     for kata in daftar_kata_kunci(df):
-        ax.plot(data["Tanggal"], data[kata], label=kata, color=warna[kata], linewidth=2)
+      ax.plot(
+          data["Tanggal"],
+          data[kata],
+          label=kata,
+          color=warna[kata],
+          linewidth=2.6,
+          marker="o",
+          markersize=4,
+          markevery=4,
+      )
     ax.xaxis.set_major_formatter(FuncFormatter(_label_tanggal))
-    ax.set_title("Tren Pencarian Kopi Kekinian Indonesia dari Waktu ke Waktu" + (" (rata-rata 4 periode)" if halus else ""))
+    ax.set_title(
+        "Tren Pencarian Kopi Kekinian Indonesia dari Waktu ke Waktu"
+        + (" (rata-rata 4 periode)" if halus else "")
+    )
     ax.set_ylabel("Minat relatif (0-100)")
     ax.set_ylim(0, 105)
-    ax.legend(frameon=False, ncol=min(5, len(daftar_kata_kunci(df))), loc="upper left")
-    _rapikan(ax)
+    ax.legend(
+        frameon=False,
+        ncol=min(5, len(daftar_kata_kunci(df))),
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.18),
+    )
 
 
 def gambar_rata_rata(ax, df):
