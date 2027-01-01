@@ -81,7 +81,19 @@ def gambar_porsi(ax, df):
     ax.set_xlim(0, max(porsi.max() * 1.18, 1))
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-
+def gambar_pie(ax, df):
+    porsi = porsi_minat(df).sort_values(ascending=False)
+    warna = warna_kata_kunci(df)
+    ax.pie(
+    porsi.values,
+    labels=porsi.index,
+    autopct="%.1f%%",
+    startangle=90,
+    colors=[warna[k] for k in porsi.index],
+    wedgeprops={"edgecolor": "#FAF6F0", "linewidth": 1.2},
+    textprops={"fontsize": 9, "color": "#412F26"},
+  )
+  ax.set_title("Proporsi Minat Pencarian Merek Kopi")
 
 def gambar_bulanan(ax, df, fig):
     tabel = rata_per_bulan(df)
