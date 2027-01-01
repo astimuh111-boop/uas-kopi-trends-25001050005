@@ -43,7 +43,31 @@ NAMA_TAB = ["Ringkasan", "Grafik Tren", "Perbandingan", "Per Bulan", "Data", "Un
 FOLDER_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 st.set_page_config(page_title=f"{NAMA_APLIKASI} | 25001050005", layout="wide")
-
+st.markdown(
+    """
+    <style>
+    [data-testid="stMetric"] {
+        background: linear-gradient(135deg, #FBF6F0 0%, #F3E5D8 100%);
+        border: 1px solid #D7B899;
+        border-left: 5px solid #6F4E37;
+        border-radius: 14px;
+        padding: 12px 16px;
+        box-shadow: 0 3px 10px rgba(62, 39, 35, 0.06);
+    }
+    [data-testid="stMetricLabel"] {
+        color: #5D4037 !important;
+        font-weight: 600;
+    }
+    [data-testid="stMetricValue"] {
+        color: #3E2723 !important;
+    }
+    [data-testid="stMetricDelta"] {
+        color: #6F4E37 !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 # =============================================================================
 # BAGIAN 2. FUNGSI BANTU
