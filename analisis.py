@@ -115,7 +115,7 @@ def temuan(df):
                    f"{format_tanggal(periode_teramai(df))}.")
     kalimat.append(f"Data mencakup {len(df)} periode, dari {format_tanggal(df['Tanggal'].min())} "
                    f"sampai {format_tanggal(df['Tanggal'].max())}.")
-   rata_lain = ring.iloc[1:]["Rata-rata"].mean() if len(ring) > 1 else 0
+    rata_lain = ring.iloc[1:]["Rata-rata"].mean() if len(ring) > 1 else 0
     kalimat.append(
         f"Secara keseluruhan, {juara['Kata Kunci']} mendominasi perhatian publik dengan porsi "
         f"{porsi[juara['Kata Kunci']]}% dari total pencarian, sehingga belum tampak merek "
