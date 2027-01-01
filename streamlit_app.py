@@ -46,7 +46,18 @@ st.set_page_config(page_title=f"{NAMA_APLIKASI} | 25001050005", layout="wide")
 st.markdown(
     """
     <style>
+    [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) {
+        align-items: stretch;
+    }
+    [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > div {
+        display: flex;
+    }
     [data-testid="stMetric"] {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
         background: linear-gradient(135deg, #FBF6F0 0%, #F3E5D8 100%);
         border: 1px solid #D7B899;
         border-left: 4px solid #6F4E37;
@@ -70,8 +81,10 @@ st.markdown(
         overflow-wrap: anywhere;
     }
     [data-testid="stMetricDelta"] {
-        color: #6F4E37 !important;
         font-size: 0.78rem !important;
+    }
+    [data-testid="stMetricDelta"] svg {
+        fill: currentColor;
     }
     </style>
     """,
