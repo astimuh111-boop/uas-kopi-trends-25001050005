@@ -13,9 +13,9 @@ Proyek ini adalah bahan UAS mata kuliah **Pemrograman Python (Basic Programming)
 
 | | |
 |---|---|
-| Nama | (Ayu Lestari) |
-| NIM | (2501001) |
-| Nomor dan nama topik | (Topik 1 – Marketplace) |
+| Nama | (Asti Muharani) |
+| NIM | (25001050005) |
+| Nomor dan nama topik | (Topik 5 – kopi) |
 | Link aplikasi online | (https://trends-ayulestari.streamlit.app) |
 | Link repositori GitHub | (https://github.com/ayulestari-bisdig/analisis-trends) |
 
