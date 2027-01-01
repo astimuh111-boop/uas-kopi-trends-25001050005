@@ -231,7 +231,7 @@ with tabs[6]:   # Tentang
     st.caption(
         f"Data aktif saat ini: {len(df)} periode × {jumlah_kata_kunci} kata kunci terpilih."
     )
-  st.divider()
+    st.divider()
     st.markdown("### ☕ Pojok Voting: Brand Kopi Favoritmu")
     st.caption("Pilih satu dari 5 brand kopi kekinian dan lihat rekap suaranya secara langsung.")
 
