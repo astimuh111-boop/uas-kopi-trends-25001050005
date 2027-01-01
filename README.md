@@ -29,13 +29,19 @@ Data Google Trends asli sesuai Topik 5 (disimpan di folder data/).
 | Tanggal unduh | 31 Desember 2026 |
 
 ## Daftar Perubahan
-*(Tulis setiap latihan yang Anda kerjakan dari `PANDUAN_MODIFIKASI.md`.)*
 
-| Latihan | Yang diubah |
-|---|---|
-| (1) | (Nama aplikasi menjadi "TrendScope: Persaingan Marketplace", nama tab diganti) |
-| (2) | (Warna kata kunci mengikuti warna merek) |
-| ... | ... |
+| No | Latihan / Bagian | File yang diubah | Ringkasan perubahan |
+| --- | --- | --- | --- |
+| - | Memasang data sendiri (Bagian C) | `data/` | Memasang data Google Trends Topik 5 (Kopi kekinian) |
+| 1 | Nama aplikasi, kalimat pembuka, nama tab | `streamlit_app.py` | Penyesuaian judul, subjudul, dan tab sesuai topik |
+| 2 | Warna setiap kata kunci | `grafik.py` | Penyesuaian warna 5 merek kopi pada grafik |
+| 3 | Judul grafik dan dashboard | `grafik.py` | Penyesuaian judul grafik dan dashboard PNG |
+| 4 | Tema warna halaman & peta panas | `.streamlit/config.toml`, `grafik.py` | Tema aplikasi dan warna peta panas bulanan |
+| 5 | Dashboard empat grafik | `grafik.py` | Tata letak 2x2 dashboard (Tren, Rata-rata, Porsi, Bulanan) |
+| 6 | Diagram lingkaran | `grafik.py` | Penambahan `gambar_pie` di tab Perbandingan |
+| 7 | Gaya garis dan letak legenda | `grafik.py` | Penyesuaian gaya garis dan posisi legenda tren |
+| 8 | Identitas pembuat di halaman & laporan | `streamlit_app.py`, `laporan.py` | Menampilkan nama, NIM, dan topik pada halaman & TXT |
+| 9 | Kalimat temuan baru | `analisis.py` | Penambahan kalimat temuan di `temuan(df)` & perbaikan indentasi |[cite: 7, 8, 9, 10]
 
 ---
 
