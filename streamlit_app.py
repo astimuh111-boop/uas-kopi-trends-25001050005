@@ -152,7 +152,11 @@ with tabs[1]:   # Grafik Tren
 
 with tabs[2]:   # Perbandingan
     st.pyplot(figure_perbandingan(df))
-
+with st.expander("Diagram Lingkaran Proporsi Minat", expanded=True):
+         fig_pie = Figure(figsize=(7, 4.5), dpi=100)
+         gambar_pie(fig_pie.add_subplot(111), df)
+         fig_pie.tight_layout()
+         st.pyplot(fig_pie)
 with tabs[3]:   # Per Bulan
     st.pyplot(figure_bulanan(df))
 
