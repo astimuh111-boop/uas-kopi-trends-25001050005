@@ -39,7 +39,11 @@ from matplotlib.figure import Figure
 NAMA_APLIKASI = "Radar Kopi Kekinian Indonesia"
 SUBJUDUL = "Membandingkan minat pencarian Kopi Kenangan, Janji Jiwa, Fore Coffee, Point Coffee, dan Tomoro Coffee di Google Trends."
 NAMA_TAB = ["Ringkasan", "Grafik Tren", "Perbandingan", "Per Bulan", "Data", "Unduh Laporan", "Tentang"]
-
+FUN_FACTS_KOPI = [
+    "Di Google Trends, lonjakan kopi kekinian sering barengan sama momen gajian, cuaca panas, atau awal musim hujan.",
+    "Kopi susu gula aren jadi jembatan banyak Gen Z & milenial yang awalnya kurang suka rasa pahit kopi hitam.",
+    "Di dashboard ini, 'tren paling naik' ngelihat arah perubahannya—jadi brand yang skornya nggak paling tinggi pun bisa nyuri start.",
+]
 FOLDER_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 st.set_page_config(page_title=f"{NAMA_APLIKASI} | 25001050005", layout="wide")
@@ -146,7 +150,22 @@ with st.sidebar:
         if unggahan is not None:
             teks = unggahan.getvalue().decode("utf-8-sig", errors="replace")
             nama_file = unggahan.name
-
+st.divider()
+  st.caption("☕ Fun fact kopi")
+  if "fun_fact_idx" not in st.session_state:
+      st.session_state.fun_fact_idx = 0
+  st.markdown(
+      f"""
+      <div style="background:#FBF6F0; border:1px solid #D7B899; border-left:3px solid #6F4E37;
+                  border-radius:10px; padding:10px 12px; color:#3E2723; font-size:0.85rem;">
+          {FUN_FACTS_KOPI[st.session_state.fun_fact_idx]}
+      </div>
+      """,
+      unsafe_allow_html=True,
+  )
+  if st.button("Acak fun fact", use_container_width=True):
+      st.session_state.fun_fact_idx = (st.session_state.fun_fact_idx + 1) % len(FUN_FACTS_KOPI)
+      st.rerun()
     halus = st.checkbox("Haluskan grafik tren (rata-rata 4 periode)")
 
     with st.expander("Cara mengambil data"):
