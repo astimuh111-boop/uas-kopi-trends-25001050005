@@ -203,8 +203,30 @@ with tabs[5]:   # Unduh Laporan
 with tabs[6]:   # Tentang
     st.subheader("Tentang Aplikasi")
     st.markdown(
-        "**Dibuat oleh:** Asti Muharani (25001050005) — Bisnis Digital  \n"
+        "**Dibuat oleh:** Asti Muharani (25001050005) — Bisnis Digital, BIM University  \n"
         "**Topik:** Topik 5 — Kopi Kekinian di Indonesia  \n"
-        "**Sumber data:** Google Trends (CSV di folder `data/`)  \n"
+        "**Sumber data:** Google Trends (`kopi_trends.csv` di folder `data/`)  \n"
+        "**Rentang periode:** 53 periode (28 Des 2025 – 27 Des 2026)  \n"
         "**Kata kunci:** Kopi Kenangan, Janji Jiwa, Fore Coffee, Point Coffee, Tomoro Coffee"
+    )
+
+    st.divider()
+    st.markdown("#### Panduan Singkat Fitur")
+    st.markdown(
+        "- **Ringkasan:** Metrik utama, tabel performa, dan poin temuan otomatis.\n"
+        "- **Grafik Tren:** Pergerakan minat pencarian dari waktu ke waktu.\n"
+        "- **Perbandingan:** Rata-rata, porsi, dan diagram lingkaran antar-merek.\n"
+        "- **Per Bulan:** Peta panas (*heatmap*) pola minat bulanan.\n"
+        "- **Data:** Tabel mentah/terfilter serta unduh CSV hasil rapi.\n"
+        "- **Unduh Laporan:** Ekspor ringkasan TXT, Excel, dan dashboard PNG."
+    )
+
+    st.divider()
+    st.markdown("#### Catatan Metodologi")
+    st.info(
+        "Nilai pada Google Trends bersifat relatif (skala 0–100), bukan jumlah pencarian absolut. "
+        "Gunakan filter kata kunci di panel kiri untuk membandingkan merek tertentu secara dinamis."
+    )
+    st.caption(
+        f"Data aktif saat ini: {len(df)} periode × {len(pilihan)} kata kunci terpilih."
     )
