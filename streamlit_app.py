@@ -157,6 +157,7 @@ with tabs[1]:   # Grafik Tren
     st.pyplot(figure_tren(df, halus))
 
 with tabs[2]:  # Perbandingan
+    st.markdown("#### Perbandingan Rata-rata & Porsi Minat")
     st.pyplot(figure_perbandingan(df))
     st.markdown("#### Diagram Lingkaran Proporsi Minat")
     kol_kiri, _ = st.columns([1.2, 1])
