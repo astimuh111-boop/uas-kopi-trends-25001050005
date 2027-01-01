@@ -48,6 +48,7 @@ st.markdown(
     <style>
     [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) {
         align-items: stretch;
+        gap: 0.65rem;
     }
     [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > div {
         display: flex;
@@ -55,36 +56,30 @@ st.markdown(
     [data-testid="stMetric"] {
         width: 100%;
         height: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        background: linear-gradient(135deg, #FBF6F0 0%, #F3E5D8 100%);
+        min-height: 92px;
+        background: #FBF6F0;
         border: 1px solid #D7B899;
-        border-left: 4px solid #6F4E37;
-        border-radius: 12px;
-        padding: 10px 12px;
-        box-shadow: 0 2px 6px rgba(62, 39, 35, 0.05);
+        border-left: 3px solid #6F4E37;
+        border-radius: 10px;
+        padding: 8px 11px !important;
+        box-shadow: none;
     }
     [data-testid="stMetricLabel"] {
         color: #5D4037 !important;
-        font-size: 0.85rem !important;
+        font-size: 0.78rem !important;
         font-weight: 600;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        line-height: 1.15 !important;
     }
     [data-testid="stMetricValue"] {
         color: #3E2723 !important;
-        font-size: clamp(1.15rem, 1.8vw, 1.55rem) !important;
-        line-height: 1.2 !important;
+        font-size: clamp(1rem, 1.35vw, 1.25rem) !important;
+        line-height: 1.15 !important;
         white-space: normal !important;
         overflow-wrap: anywhere;
     }
     [data-testid="stMetricDelta"] {
-        font-size: 0.78rem !important;
-    }
-    [data-testid="stMetricDelta"] svg {
-        fill: currentColor;
+        font-size: 0.72rem !important;
+        line-height: 1.1 !important;
     }
     </style>
     """,
