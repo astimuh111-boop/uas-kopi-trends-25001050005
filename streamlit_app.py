@@ -46,6 +46,34 @@ st.set_page_config(page_title=f"{NAMA_APLIKASI} | 25001050005", layout="wide")
 st.markdown(
     """
     <style>
+    .kopi-banner {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 4px;
+    }
+    .kopi-cup {
+        position: relative;
+        font-size: 1.5rem;
+        line-height: 1;
+    }
+    .kopi-steam {
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.7rem;
+        color: #8D6E63;
+        opacity: 0;
+        animation: uapKopi 2.4s ease-in-out infinite;
+        pointer-events: none;
+    }
+    @keyframes uapKopi {
+        0%   { transform: translate(-50%, 4px) scale(0.9); opacity: 0; }
+        40%  { opacity: 0.75; }
+        100% { transform: translate(-50%, -10px) scale(1.15); opacity: 0; }
+    }
+
     [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) {
         align-items: stretch;
         gap: 0.65rem;
@@ -56,19 +84,22 @@ st.markdown(
     [data-testid="stMetric"] {
         width: 100%;
         height: 100%;
-        min-height: 92px;
         background: #FBF6F0;
         border: 1px solid #D7B899;
         border-left: 3px solid #6F4E37;
         border-radius: 10px;
         padding: 8px 11px !important;
-        box-shadow: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    [data-testid="stMetric"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(111, 78, 55, 0.12);
+        border-color: #6F4E37;
     }
     [data-testid="stMetricLabel"] {
         color: #5D4037 !important;
         font-size: 0.78rem !important;
         font-weight: 600;
-        line-height: 1.15 !important;
     }
     [data-testid="stMetricValue"] {
         color: #3E2723 !important;
@@ -79,7 +110,6 @@ st.markdown(
     }
     [data-testid="stMetricDelta"] {
         font-size: 0.72rem !important;
-        line-height: 1.1 !important;
     }
     </style>
     """,
