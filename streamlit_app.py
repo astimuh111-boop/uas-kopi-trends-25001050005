@@ -46,19 +46,18 @@ st.set_page_config(page_title=f"{NAMA_APLIKASI} | 25001050005", layout="wide")
 st.markdown(
     """
     <style>
-    /* Animasi uap kopi di sebelah judul */
-    .kopi-steam-inline {
+    /* Animasi cangkir kopi di sebelah judul */
+    .kopi-cup-anim {
         display: inline-block;
-        position: relative;
         margin-left: 6px;
-        font-size: 0.7em;
-        color: #8D6E63;
-        animation: uapKopi 2.2s ease-in-out infinite;
+        transform-origin: 50% 80%;
+        animation: goyangKopi 2.6s ease-in-out infinite;
     }
-    @keyframes uapKopi {
-        0%   { transform: translateY(3px) scale(0.95); opacity: 0.2; }
-        50%  { transform: translateY(-4px) scale(1.1); opacity: 0.9; }
-        100% { transform: translateY(3px) scale(0.95); opacity: 0.2; }
+    @keyframes goyangKopi {
+        0%, 100% { transform: rotate(0deg) translateY(0); }
+        25%      { transform: rotate(-7deg) translateY(-2px); }
+        50%      { transform: rotate(5deg) translateY(-1px); }
+        75%      { transform: rotate(-3deg) translateY(0); }
     }
 
     /* Kartu metrik coklat kopi yang kompak & seragam */
@@ -164,7 +163,7 @@ with st.sidebar:
 # BAGIAN 4. MEMBACA DATA
 # =============================================================================
 st.markdown(
-    f'<h1>{NAMA_APLIKASI} <span class="kopi-steam-inline">☕〰</span></h1>',
+    f'<h1>{NAMA_APLIKASI} <span class="kopi-cup-anim">☕</span></h1>',
     unsafe_allow_html=True,
 )
 st.write(SUBJUDUL)
