@@ -158,12 +158,6 @@ with tabs[1]:   # Grafik Tren
 
 with tabs[2]:   # Perbandingan
     st.pyplot(figure_perbandingan(df))
-         kol_kiri, _ = st.columns([1.2, 1])
-         with kol_kiri:
-             fig_pie = Figure(figsize=(4.8, 3.6), dpi=100)
-             gambar_pie(fig_pie.add_subplot(111), df)
-             fig_pie.tight_layout()
-             st.pyplot(fig_pie, width="content")
            
 with tabs[3]:   # Per Bulan
     st.pyplot(figure_bulanan(df))
