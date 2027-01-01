@@ -176,7 +176,12 @@ with tabs[4]:   # Data
     data_tampil = df.copy()
     data_tampil["Tanggal"] = data_tampil["Tanggal"].map(format_tanggal)
     st.dataframe(data_tampil, hide_index=True, width="stretch")
-
+    st.download_button(
+        label="Unduh CSV hasil rapi",
+        data=df.to_csv(index=False).encode("utf-8"),
+        file_name="kopi_kekinian_bersih.csv",
+        mime="text/csv",
+    )
 with tabs[5]:   # Unduh Laporan
     st.write("Unduh hasil analisis untuk laporan.")
     file_laporan = buat_file_laporan(df, nama_file)
