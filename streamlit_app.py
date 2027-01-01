@@ -199,7 +199,8 @@ with tabs[5]:   # Unduh Laporan
         gambar_pie(fig_pie.add_subplot(111), df)
         fig_pie.tight_layout()
         st.pyplot(fig_pie)
-  with tabs[6]:   # Tentang
+
+with tabs[6]:   # Tentang
     st.subheader("Tentang Aplikasi")
     st.markdown(
         "**Dibuat oleh:** Asti Muharani (25001050005) — Bisnis Digital  \n"
