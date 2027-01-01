@@ -163,7 +163,10 @@ with st.sidebar:
 # =============================================================================
 # BAGIAN 4. MEMBACA DATA
 # =============================================================================
-st.title(NAMA_APLIKASI)
+st.markdown(
+    f'<h1>{NAMA_APLIKASI} <span class="kopi-steam-inline">☕〰</span></h1>',
+    unsafe_allow_html=True,
+)
 st.write(SUBJUDUL)
 st.caption("Nama: Asti Muharani | NIM: 25001050005 | Bisnis Digital | Topik: Tren Kopi Kekinian Indonesia")
 
